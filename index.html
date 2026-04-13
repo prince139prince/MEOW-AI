@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MEOW AI · mobile</title>
+  <!-- Clean typography & base styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- SLIDE-OUT SIDEBAR (glass, hidden by default) -->
+  <aside id="sidebar" class="sidebar" aria-hidden="true">
+    <div class="sidebar__inner">
+      <div class="sidebar__profile">
+        <div class="profile-avatar" id="sidebarAvatar">🐱</div>
+        <div class="profile-info">
+          <span class="profile-name">MEOW User</span>
+          <span class="profile-email">user@meow.ai</span>
+        </div>
+      </div>
+
+      <div class="sidebar__section">
+        <h3 class="sidebar__heading">Chat history</h3>
+        <ul class="history-list" id="sidebarHistoryList">
+          <li class="history-item active">Today: design sprint</li>
+          <li class="history-item">Yesterday: API test</li>
+          <li class="history-item">Model comparison</li>
+        </ul>
+      </div>
+
+      <div class="sidebar__section">
+        <h3 class="sidebar__heading">Settings</h3>
+        <div class="sidebar__setting-item">
+          <span>Dark / Light mode</span>
+          <button id="themeToggleSidebar" class="theme-toggle-btn" aria-label="switch theme">🌙</button>
+        </div>
+      </div>
+
+      <div class="sidebar__section">
+        <h3 class="sidebar__heading">API Key management</h3>
+        <div class="api-panel">
+          <label for="apiKeyInputSidebar" class="api-label">Your API key</label>
+          <input type="password" id="apiKeyInputSidebar" class="api-input" placeholder="sk-..." autocomplete="off">
+          <div class="api-actions">
+            <button id="saveApiKeyBtn" class="btn btn--primary btn--small">Save</button>
+            <button id="toggleAiBtn" class="btn btn--outline btn--small">AI ON</button>
+          </div>
+          <p class="api-hint">stored locally · never shared</p>
+        </div>
+      </div>
+
+      <div class="sidebar__section">
+        <h3 class="sidebar__heading">Model selection</h3>
+        <select id="modelSelectSidebar" class="model-select">
+          <option value="gpt-4" selected>GPT-4 Omni</option>
+          <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+          <option value="claude">Claude 3 Haiku (mock)</option>
+        </select>
+      </div>
+
+      <div class="sidebar__footer">
+        <button id="logoutBtn" class="btn btn--ghost">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="app-container">
+    <!-- HEADER (profile, model dropdown, settings) -->
+    <header class="app-header">
+      <button class="icon-btn" id="profileBtn" aria-label="open sidebar">
+        <span class="avatar-small">🐱</span>
+      </button>
+      <div class="model-selector-wrapper">
+        <select id="modelSelectHeader" class="model-dropdown" aria-label="AI model">
+          <option value="gpt-4">GPT-4</option>
+          <option value="gpt-3.5-turbo">GPT-3.5</option>
+          <option value="claude">Claude</option>
+        </select>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="settings">
+        <span>⚙️</span>
+      </button>
+    </header>
+
+    <!-- SCROLLABLE CONTENT (MAIN / CHAT / VOICE SCREENS) -->
+    <div id="screenContainer" class="screen-container">
+      <!-- MAIN SCREEN (HOME) -->
+      <section id="mainScreen" class="screen screen--active">
+        <div class="greeting">
+          <h1 class="greeting__hi">Hi, User</h1>
+          <p class="greeting__sub">what can I help with?</p>
+        </div>
+
+        <!-- model cards (GPT‑style) -->
+        <div class="model-cards">
+          <div class="card model-card">
+            <span class="card-icon">✨</span>
+            <span class="card-label">GPT-4 Omni</span>
+          </div>
+          <div class="card model-card">
+            <span class="card-icon">⚡</span>
+            <span class="card-label">GPT-3.5 Turbo</span>
+          </div>
+          <div class="card model-card">
+            <span class="card-icon">🧠</span>
+            <span class="card-label">Claude 3</span>
+          </div>
+        </div>
+
+        <!-- My History -->
+        <div class="section-header">
+          <h2>My History</h2>
+          <button class="ghost-link" id="clearHistoryBtn">clear</button>
+        </div>
+        <div class="history-preview" id="historyPreview">
+          <div class="history-entry">Explain React hooks</div>
+          <div class="history-entry">Write haiku about AI</div>
+          <div class="history-entry">Summarize meeting notes</div>
+        </div>
+
+        <!-- Elite Tools -->
+        <div class="section-header">
+          <h2>Elite Tools</h2>
+        </div>
+        <div class="tools-grid">
+          <div class="card tool-card" data-tool="image">
+            <span class="card-icon">🎨</span>
+            <span>Image Generator</span>
+          </div>
+          <div class="card tool-card" data-tool="voice">
+            <span class="card-icon">🎤</span>
+            <span>Voice Chat</span>
+          </div>
+          <div class="card tool-card" data-tool="browsing">
+            <span class="card-icon">🌐</span>
+            <span>Browsing Chat</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT SCREEN -->
+      <section id="chatScreen" class="screen">
+        <div class="chat-header">
+          <button class="back-btn" id="backFromChatBtn">← Back</button>
+          <span class="chat-title">MEOW AI · Chat</span>
+          <div></div>
+        </div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite">
+          <!-- messages dynamically rendered -->
+        </div>
+        <!-- suggestions panel (above input) -->
+        <div class="suggestions-panel" id="suggestionsPanel">
+          <button class="suggestion-chip">Explain quantum computing</button>
+          <button class="suggestion-chip">Write a short story</button>
+          <button class="suggestion-chip">How to center a div</button>
+        </div>
+        <!-- input bar -->
+        <div class="chat-input-bar">
+          <button class="input-btn" id="attachBtn" aria-label="attach">📎</button>
+          <input type="text" id="chatInput" class="chat-input" placeholder="Message MEOW AI..." autocomplete="off">
+          <button class="input-btn" id="toolBtn" aria-label="tools">🛠️</button>
+          <button class="input-btn send-btn" id="sendBtn" aria-label="send">🎙️</button>
+        </div>
+      </section>
+
+      <!-- VOICE SCREEN -->
+      <section id="voiceScreen" class="screen">
+        <div class="voice-header">
+          <button class="back-btn" id="backFromVoiceBtn">← Back</button>
+          <span>Voice Chat</span>
+          <div></div>
+        </div>
+        <div class="voice-container">
+          <div class="voice-orb" id="voiceOrb">
+            <div class="orb-pulse"></div>
+          </div>
+          <div class="voice-status" id="voiceStatus">Listening</div>
+          <div class="voice-timer" id="voiceTimer">00:00</div>
+          <div class="voice-controls">
+            <button class="btn btn--primary" id="startVoiceBtn">Start</button>
+            <button class="btn btn--outline" id="stopVoiceBtn">Stop</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- LOADING OVERLAY / INDICATOR (global) -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loader"></div>
+    <span>MEOW is thinking...</span>
+  </div>
+
+  <!-- offline toast (hidden) -->
+  <div id="offlineToast" class="offline-toast hidden">You're offline · messages queued</div>
+
+  <!-- scripts -->
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
